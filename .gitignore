@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+
+# Virtualenv / tooling caches
+.venv/
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+
+# Runtime state (the local chat store, memory/scheduler DBs, session logs, workspaces)
+data/*.db
+data/*.db-*
+data/memory/*
+!data/.gitkeep
+!data/memory/.gitkeep
+logs/*
+!logs/.gitkeep
+workspaces/*
+!workspaces/.gitkeep
+
+# Per-session markers written into the project root during local runs
+.last_sent_message_id
+.pending_messages_hook*
+.listen_interrupt*
+.clean_exit
+
+# Secrets — never commit real credentials
+config/oauth.yaml
+config/chat_credentials
+
+# OS
+.DS_Store

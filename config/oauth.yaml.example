@@ -1,0 +1,15 @@
+# Claude Code OAuth tokens, keyed by the email of the chat user a session
+# is acting on behalf of. Generate each token with `claude setup-token`.
+#
+# To use:
+#   cp oauth.yaml.example oauth.yaml
+#   chmod 600 oauth.yaml          # contains plaintext secrets
+#   $EDITOR oauth.yaml            # fill in real email -> token entries
+#
+# When a session spawns, Maestro selects a token (by the requesting user's
+# email, or at random across available tokens, skipping any that are currently
+# rate-limited) and passes it to the agent via CLAUDE_CODE_OAUTH_TOKEN.
+# An empty or missing file simply means no tokens are available.
+tokens:
+  user@example.com: "sk-ant-oat01-REPLACE_ME"
+  another.user@example.com: "sk-ant-oat01-REPLACE_ME"

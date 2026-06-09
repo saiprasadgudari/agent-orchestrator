@@ -1,0 +1,32 @@
+{
+  "mcpServers": {
+    "github-search": {
+      "command": "bash",
+      "args": ["-c", "uv run python -m tools.github"],
+      "env": {
+        "GITHUB_TOKEN": "${GITHUB_TOKEN}"
+      }
+    },
+    "vision": {
+      "command": "bash",
+      "args": ["-c", "uv run python -m tools.vision"],
+      "env": {
+        "GOOGLE_API_KEY": "${GOOGLE_API_KEY}"
+      }
+    },
+    "circleci": {
+      "command": "npx",
+      "args": ["-y", "@circleci/mcp-server-circleci@latest"],
+      "env": {
+        "CIRCLECI_TOKEN": "${CIRCLECI_API_KEY}"
+      }
+    },
+    "notion": {
+      "command": "npx",
+      "args": ["-y", "@notionhq/notion-mcp-server"],
+      "env": {
+        "NOTION_TOKEN": "${NOTION_API_KEY}"
+      }
+    }
+  }
+}

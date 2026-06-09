@@ -1,0 +1,268 @@
+{
+  "version": "1.0",
+  "description": "Skill activation triggers for Claude Code. Controls when skills automatically suggest or block actions.",
+  "skills": {
+    "skill-developer": {
+      "type": "domain",
+      "enforcement": "suggest",
+      "priority": "high",
+      "description": "Meta-skill for creating and managing Claude Code skills",
+      "promptTriggers": {
+        "keywords": [
+          "skill system",
+          "create skill",
+          "add skill",
+          "skill triggers",
+          "skill rules",
+          "hook system",
+          "skill development",
+          "skill-rules.json"
+        ],
+        "intentPatterns": [
+          "(how do|how does|explain).*?skill",
+          "(create|add|modify|build).*?skill",
+          "skill.*?(work|trigger|activate|system)"
+        ]
+      }
+    },
+    "brainstorming": {
+      "type": "domain",
+      "enforcement": "suggest",
+      "priority": "high",
+      "description": "Collaborative idea development and design refinement",
+      "promptTriggers": {
+        "keywords": [
+          "brainstorm",
+          "idea",
+          "design",
+          "plan",
+          "explore options",
+          "think through",
+          "figure out",
+          "help me decide",
+          "what approach",
+          "how should I"
+        ],
+        "intentPatterns": [
+          "(brainstorm|explore|think through).*?(idea|approach|design)",
+          "(help me|let's).*?(figure out|decide|plan)",
+          "(what|which).*?(approach|way|method).*?(should|best)",
+          "(design|architect|plan).*?(feature|system|solution)"
+        ]
+      }
+    },
+    "software-architecture": {
+      "type": "domain",
+      "enforcement": "suggest",
+      "priority": "high",
+      "description": "Clean architecture and domain-driven design patterns",
+      "promptTriggers": {
+        "keywords": [
+          "architecture",
+          "clean architecture",
+          "DDD",
+          "domain driven",
+          "separation of concerns",
+          "refactor",
+          "code structure",
+          "design pattern",
+          "SOLID",
+          "dependency injection"
+        ],
+        "intentPatterns": [
+          "(design|architect|structure).*?(code|system|application)",
+          "(refactor|reorganize|restructure).*?(code|module|component)",
+          "(how to|best practice).*?(organize|structure|architect)",
+          "(separate|decouple).*?(logic|concerns|layers)"
+        ]
+      }
+    },
+    "frontend-design": {
+      "type": "domain",
+      "enforcement": "suggest",
+      "priority": "high",
+      "description": "Distinctive, production-grade frontend interfaces",
+      "promptTriggers": {
+        "keywords": [
+          "frontend",
+          "UI",
+          "interface",
+          "component",
+          "web page",
+          "landing page",
+          "dashboard",
+          "styling",
+          "CSS",
+          "React",
+          "Vue",
+          "design system"
+        ],
+        "intentPatterns": [
+          "(create|build|make|design).*?(UI|interface|component|page|frontend)",
+          "(style|design|layout).*?(component|page|application)",
+          "(how to|best practice).*?(frontend|UI|styling)"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/*.tsx",
+          "**/*.jsx",
+          "**/components/**/*",
+          "**/pages/**/*"
+        ],
+        "pathExclusions": [
+          "**/*.test.tsx",
+          "**/*.spec.tsx"
+        ]
+      }
+    },
+    "mcp-builder": {
+      "type": "domain",
+      "enforcement": "suggest",
+      "priority": "high",
+      "description": "MCP server development for LLM integrations",
+      "promptTriggers": {
+        "keywords": [
+          "MCP",
+          "MCP server",
+          "Model Context Protocol",
+          "FastMCP",
+          "MCP tool",
+          "LLM integration",
+          "claude integration"
+        ],
+        "intentPatterns": [
+          "(create|build|implement).*?MCP",
+          "(how to|best practice).*?MCP",
+          "MCP.*?(server|tool|integration)"
+        ]
+      }
+    },
+    "prompt-engineering": {
+      "type": "domain",
+      "enforcement": "suggest",
+      "priority": "high",
+      "description": "LLM prompt design and optimization",
+      "promptTriggers": {
+        "keywords": [
+          "prompt",
+          "prompting",
+          "few-shot",
+          "chain of thought",
+          "system prompt",
+          "LLM",
+          "agent prompt",
+          "subagent"
+        ],
+        "intentPatterns": [
+          "(write|create|design|optimize).*?prompt",
+          "(improve|refine).*?(prompt|LLM output)",
+          "(how to|best practice).*?prompt"
+        ]
+      },
+      "fileTriggers": {
+        "pathPatterns": [
+          "**/*.md",
+          "**/commands/**/*",
+          "**/skills/**/*",
+          "**/hooks/**/*"
+        ],
+        "contentPatterns": [
+          "system prompt",
+          "few-shot",
+          "chain.of.thought"
+        ]
+      }
+    },
+    "subagent-driven-development": {
+      "type": "domain",
+      "enforcement": "suggest",
+      "priority": "high",
+      "description": "Parallel task execution with subagents",
+      "promptTriggers": {
+        "keywords": [
+          "subagent",
+          "parallel tasks",
+          "multiple agents",
+          "dispatch agent",
+          "parallel execution",
+          "independent tasks",
+          "batch tasks"
+        ],
+        "intentPatterns": [
+          "(run|execute|dispatch).*?(parallel|multiple|batch)",
+          "(multiple|several|many).*?(task|issue|problem).*?(parallel|independent)",
+          "subagent.*?(driven|execution|dispatch)"
+        ]
+      }
+    },
+    "first-principles": {
+      "type": "domain",
+      "enforcement": "suggest",
+      "priority": "high",
+      "description": "First-principles thinking for complex problem decomposition",
+      "promptTriggers": {
+        "keywords": [
+          "first principles",
+          "fundamental truth",
+          "strip assumptions",
+          "physics of the problem",
+          "hard constraints",
+          "optimal solution",
+          "from scratch",
+          "rethink completely",
+          "challenge assumptions",
+          "fundamental components",
+          "root cause",
+          "true constraints",
+          "breakthrough solution"
+        ],
+        "intentPatterns": [
+          "(think|analyze|approach).*?first principles",
+          "(strip|remove|eliminate).*?assumptions",
+          "(what|find|identify).*?(physics|hard constraints|fundamental)",
+          "(optimal|ideal|perfect).*?solution",
+          "(rethink|rebuild|redesign).*?(from scratch|completely|ground up)",
+          "(challenge|question).*?(assumptions|norms|conventions)",
+          "what.*?(really|actually|truly).*?(impossible|necessary|required)"
+        ]
+      }
+    },
+    "mermaid": {
+      "type": "domain",
+      "enforcement": "suggest",
+      "priority": "high",
+      "description": "Render mermaid diagrams as PNG images via mermaid.ink API",
+      "promptTriggers": {
+        "keywords": [
+          "mermaid",
+          "diagram",
+          "flowchart",
+          "architecture diagram",
+          "sequence diagram",
+          "state diagram",
+          "ER diagram",
+          "class diagram"
+        ],
+        "intentPatterns": [
+          "(render|draw|create|make|generate).*?(diagram|flowchart|mermaid)",
+          "(diagram|visualize|map).*?(architecture|flow|system|repo)",
+          "mermaid.*?(diagram|render|generate)"
+        ]
+      }
+    }
+  },
+  "notes": {
+    "enforcement_types": {
+      "suggest": "Skill suggestion appears but doesn't block execution",
+      "block": "Requires skill to be used before proceeding (guardrail)",
+      "warn": "Shows warning but allows proceeding"
+    },
+    "priority_levels": {
+      "critical": "Highest - Always trigger when matched",
+      "high": "Important - Trigger for most matches",
+      "medium": "Moderate - Trigger for clear matches",
+      "low": "Optional - Trigger only for explicit matches"
+    }
+  }
+}

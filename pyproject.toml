@@ -1,0 +1,91 @@
+[project]
+name = "maestro"
+version = "0.1.0"
+description = "Chat-native AI agent orchestrator — spawns sandboxed agent sessions on @mention"
+requires-python = ">=3.12"
+dependencies = [
+    "fastmcp>=2.0.0",
+    "psutil>=5.9.0",
+    "pyyaml>=6.0",
+    "rich>=14.0.0",
+    "apscheduler>=3.11.2,<4",
+    "sqlalchemy>=2.0.0",
+    "requests>=2.31.0",
+    "google-genai>=1.0.0",
+    "psycopg2-binary>=2.9.0",
+    "openai>=1.0.0",
+    "sqlite-vec>=0.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "pytest-timeout>=2.3.0",
+    "ruff>=0.4.0",
+]
+extraction = [
+    "anthropic>=0.84.0",
+]
+slack = [
+    "slack_sdk>=3.27.0",
+]
+discord = [
+    "discord.py>=2.3.0",
+]
+mattermost = [
+    "websocket-client>=1.7.0",
+]
+teams = [
+    "msal>=1.28.0",
+]
+# telegram and webhook adapters need no extra dependencies (requests / stdlib only).
+all-chat = [
+    "slack_sdk>=3.27.0",
+    "discord.py>=2.3.0",
+    "websocket-client>=1.7.0",
+    "msal>=1.28.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+timeout = 30
+markers = ["slow: tests that take >1s (concurrent SQLite, scheduler)"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+extend-exclude = [
+    ".claude/skills",
+]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "F",    # pyflakes (undefined names, unused imports)
+    "I",    # isort
+    "UP",   # pyupgrade (modernize syntax)
+    "B",    # flake8-bugbear (common bugs, mutable defaults)
+    "SIM",  # flake8-simplify
+    "S",    # flake8-bandit (security)
+    "RUF",  # ruff-specific rules
+]
+ignore = [
+    "E501",   # line length handled by formatter
+    "SIM105", # contextlib.suppress vs try/except/pass — style preference
+    "SIM102", # collapsible-if — readability often better with separate ifs
+    "RUF003", # unicode chars in comments — intentional (× for multiplication)
+    "S101",   # assert — used for invariants in non-test code
+    "S104",   # bind all interfaces — internal dashboard server, intended
+    "S108",   # /tmp usage — sandboxed sessions write to controlled tmp dirs
+    "S110",   # try-except-pass — intentional best-effort (chat API, cleanup)
+    "S112",   # try-except-continue — intentional (skip malformed JSON entries)
+    "S310",   # URL open — internal tool, all URLs are trusted
+    "S311",   # non-crypto random — used for jitter delays, not security
+    "S603",   # subprocess with shell=False — intentional
+    "S607",   # partial executable path — intentional (claude, systemctl, etc.)
+    "S608",   # hardcoded SQL — all queries use parameterized values
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "RUF059"]  # allow assert + unused unpacking vars in tests

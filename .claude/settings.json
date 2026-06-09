@@ -1,0 +1,55 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill:*",
+      "Task:*",
+      "Edit:*",
+      "Write:*",
+      "MultiEdit:*",
+      "NotebookEdit:*",
+      "Bash",
+      "Bash:*",
+      "mcp__knowledge",
+      "mcp__app-read-replica",
+      "mcp__telemetry",
+      "mcp__newrelic",
+      "WebSearch",
+      "WebFetch"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./secrets/**)",
+      "Read(./config/credentials.json)"
+    ],
+    "defaultMode": "acceptEdits"
+  },
+  "enableAllProjectMcpServers": true,
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash hooks/skill-activation-prompt.sh"
+          }
+        ]
+      }
+    ]
+  },
+  "enabledPlugins": {
+    "document-skills@anthropic-agent-skills": true,
+    "code-review@claude-plugins-official": true,
+    "ralph@local": true,
+    "clangd-lsp@claude-plugins-official": true
+  },
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "includeCoAuthoredBy": false,
+  "cleanupPeriodDays": 365,
+  "alwaysThinkingEnabled": true,
+  "showThinkingSummaries": true,
+  "askBeforeRunningTool": false
+}

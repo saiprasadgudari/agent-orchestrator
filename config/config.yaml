@@ -1,0 +1,64 @@
+name: "maestro"
+
+agent:
+  admin_email: "admin@example.com"
+  max_concurrent_sessions: 25
+  max_concurrent_inits: 5
+  session_init_timeout: 300
+  http_port: 8150
+  dashboard_base_url: "http://localhost:8150"
+  index_url: ""
+  timezone: "America/Los_Angeles"
+  transcript_polling: false   # optional meeting-transcript routing (needs a Workspace CLI)
+
+access_control:
+  block_guests: true
+  guest_whitelist: []
+
+sandbox:
+  enabled: true
+  user: "agent"
+
+chat:
+  # backend selects the chat platform (see lib/chat/ adapters):
+  #   "local"      zero-dependency SQLite reference — runs with no SaaS
+  #   "slack"      SLACK_BOT_TOKEN + SLACK_APP_TOKEN        (uv sync --extra slack)
+  #   "discord"    DISCORD_BOT_TOKEN                        (uv sync --extra discord)
+  #   "telegram"   TELEGRAM_BOT_TOKEN                       (no extra deps)
+  #   "mattermost" MATTERMOST_URL + MATTERMOST_TOKEN        (uv sync --extra mattermost)
+  #   "teams"      TEAMS_APP_ID/_PASSWORD/_TENANT_ID        (uv sync --extra teams; needs Azure bot)
+  #   "webhook"    WEBHOOK_LISTEN_PORT + WEBHOOK_OUTBOUND_URL — integrate any system (no extra deps)
+  backend: "local"
+  store_path: "./data/chat.db"   # local backend only
+
+workspaces:
+  base_path: "~/workspaces"
+  cleanup_on_end: true
+  stale_max_age_hours: 24
+
+memory:
+  base_path: "./data"
+
+scheduler:
+  enabled: true
+  job_store: "./data/schedules.db"
+
+logging:
+  session_log_max_bytes: 10485760
+  session_log_backup_count: 5
+
+claude:
+  command: "claude"
+  flags:
+    - "--model"
+    - "opus"
+    - "--dangerously-skip-permissions"
+    - "--verbose"
+    - "--output-format"
+    - "stream-json"
+  env:
+    CLAUDE_CODE_STREAM_CLOSE_TIMEOUT: "10800000"
+    # Disable auto-memory to avoid conflicts with the agent's own memory store.
+    CLAUDE_CODE_DISABLE_AUTO_MEMORY: "1"
+    MCP_SERVER_CONNECTION_BATCH_SIZE: "25"
+    MCP_TIMEOUT: "10000"

@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Maestro</title>
+<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="stylesheet" href="/static/dashboard.css">
+</head>
+<body>
+
+<div class="header">
+  <h1 class="glow">Maestro</h1>
+  <div id="brain-legend" style="display:none;font-size:10px;color:#707070;font-family:'JetBrains Mono',monospace;margin-left:24px;"><span style="color:#00ff88">&uarr;&darr;</span> sessions <span style="color:#00ff88">&larr;&rarr;</span> tools <span style="color:#00ff88">&#9166;</span> open <span style="color:#00ff88">esc</span> close</div>
+  <div class="header-right">
+    <div class="hdr-summary" id="hdr-summary"></div>
+    <button id="memory-btn" class="hdr-stats-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>MEMORY</button>
+    <button id="stats-btn" class="hdr-stats-btn"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="7" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg>STATS</button>
+    <div class="hdr-pulse"></div>
+  </div>
+</div>
+
+<div class="main">
+  <div class="sidebar" id="sidebar">
+    <div class="sb-empty">Loading...</div>
+  </div>
+  <div class="pane">
+    <div class="pane-header" id="pane-header" style="display:none">
+      <div class="ph-title" style="color:#505050">Select a session</div>
+    </div>
+    <div class="pane-scroll" id="pane-scroll" style="display:none">
+      <div class="timeline" id="timeline">
+        <div class="tl-empty">No session selected</div>
+      </div>
+      <div id="session-brain" style="display:none">
+        <div id="session-brain-scene">
+          <div id="session-brain-rig">
+            <div class="brain-frame" id="sbf0"><canvas></canvas></div>
+          </div>
+        </div>
+        <div id="sb-tooltip" style="display:none"></div>
+      </div>
+    </div>
+    <div id="brain" style="flex:1;position:relative;overflow:hidden;">
+      <div id="brain-scene">
+        <div id="brain-rig">
+          <div class="brain-frame" id="bf4"><canvas></canvas></div>
+          <div class="brain-frame" id="bf3"><canvas></canvas></div>
+          <div class="brain-frame" id="bf2"><canvas></canvas></div>
+          <div class="brain-frame" id="bf1"><canvas></canvas></div>
+          <div class="brain-frame" id="bf0"><canvas></canvas></div>
+        </div>
+      </div>
+      <div id="brain-tooltip" style="display:none"></div>
+    </div>
+    <div id="memory-panel" style="display:none;">
+      <div class="mem-toolbar">
+        <input type="text" id="mem-search" class="mem-search-input" placeholder="Search memory...">
+        <select id="mem-user-filter" class="mem-user-select"><option value="">All users</option></select>
+        <span class="mem-toolbar-stats" id="mem-toolbar-stats"></span>
+        <button id="mem-tab-entries" class="mem-tab">Entries</button>
+        <button id="mem-tab-viz" class="mem-tab active">Viz</button>
+      </div>
+      <div id="mem-list" class="mem-list" style="display:none"></div>
+      <div id="mem-detail" class="mem-detail" style="display:none"></div>
+      <div id="mem-viz" class="mem-viz">
+        <div class="mem-viz-grid">
+          <!-- Row 1: Knowledge Graph (hero viz) -->
+          <div class="mem-viz-card" style="grid-column: span 2;">
+            <div class="mem-viz-title">Knowledge Graph
+              <button class="viz-info-btn" tabindex="0">i<div class="viz-info-popup" id="kg-info-popup"></div></button>
+              <span style="margin-left:auto;">
+                <select id="kg-layout-sel" class="mem-layout-select" onchange="switchKGLayout(this.value)">
+                  <option value="spectral-force" selected>Spectral+Force</option>
+                  <option value="hierarchical">Cone Tree</option>
+                  <option value="spectral">Spectral</option>
+                  <option value="force">Force-directed</option>
+                </select>
+              </span>
+            </div>
+            <canvas id="viz-factgraph"></canvas>
+          </div>
+          <!-- Row 2: Memory Topology (tags + entities + channels) -->
+          <div class="mem-viz-card" style="grid-column: span 2;">
+            <div class="mem-viz-title">Memory Topology
+              <button class="viz-info-btn" tabindex="0">i<div class="viz-info-popup" id="cooc-info-popup"></div></button>
+              <span style="margin-left:auto;">
+                <select id="cooc-layout-sel" class="mem-layout-select" onchange="switchCoocLayout(this.value)">
+                  <option value="spectral-force" selected>Spectral+Force</option>
+                  <option value="hierarchical">Cone Tree</option>
+                  <option value="spectral">Spectral</option>
+                  <option value="force">Force-directed</option>
+                </select>
+              </span>
+            </div>
+            <canvas id="viz-cooc3d"></canvas>
+          </div>
+          <!-- Row 3: extracted dimensions reference -->
+          <div class="mem-viz-card" style="grid-column: span 2;">
+            <div class="mem-viz-title">Extracted Dimensions</div>
+            <div id="viz-dimensions" class="viz-dimensions"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="stream-colors" type="application/json">STREAM_COLORS_PLACEHOLDER</script>
+<script src="/static/dashboard.js"></script>
+</body>
+</html>
